@@ -106,11 +106,11 @@ export const ProjectsSection: React.FC = () => {
                           <TrendingUp className="h-3 w-3 shrink-0" />
                           <span>Verified Benchmarks</span>
                         </div>
-                        <ul className="space-y-1 text-[11px] sm:text-xs text-mono-200 font-sans leading-snug">
+                        <ul className="space-y-1 text-[11px] sm:text-xs text-mono-200 font-sans leading-snug text-justify">
                           {project.metrics.map((metric, mIdx) => (
                             <li key={mIdx} className="flex items-start gap-1.5">
                               <span className="text-telemetry-emerald font-mono font-bold shrink-0">•</span>
-                              <span>{metric}</span>
+                              <span className="text-justify">{metric}</span>
                             </li>
                           ))}
                         </ul>
