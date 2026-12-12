@@ -1,6 +1,6 @@
 import React from 'react';
 import { PROFILE_DATA } from '../data/profile';
-import { FolderGit2, ExternalLink } from 'lucide-react';
+import { FolderGit2, ExternalLink, TrendingUp } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { AnimatedSection } from './AnimatedSection';
 import { SpotlightCard } from './motion/SpotlightCard';
@@ -99,6 +99,23 @@ export const ProjectsSection: React.FC = () => {
                     <p className="mt-3 text-xs sm:text-sm text-mono-400 font-sans leading-relaxed text-justify">
                       {project.description}
                     </p>
+
+                    {project.metrics && project.metrics.length > 0 && (
+                      <div className="mt-4 rounded-xl border border-telemetry-cyan/20 bg-mono-850/75 p-3 space-y-1.5">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-telemetry-cyan font-semibold">
+                          <TrendingUp className="h-3 w-3 shrink-0" />
+                          <span>Verified Benchmarks</span>
+                        </div>
+                        <ul className="space-y-1 text-[11px] sm:text-xs text-mono-200 font-sans leading-snug">
+                          {project.metrics.map((metric, mIdx) => (
+                            <li key={mIdx} className="flex items-start gap-1.5">
+                              <span className="text-telemetry-emerald font-mono font-bold shrink-0">•</span>
+                              <span>{metric}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
 
                   {/* Bottom: Tech Stack & Links */}

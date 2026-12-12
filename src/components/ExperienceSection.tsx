@@ -83,13 +83,13 @@ export const ExperienceSection: React.FC = () => {
                           <li key={bIdx} className="flex items-start gap-2.5">
                             <span className="text-telemetry-emerald font-mono font-bold shrink-0 mt-0.5">›</span>
                             <span className="text-justify leading-relaxed">
-                              {bullet.includes('60%') ? (
+                              {bullet.includes('~60%') ? (
                                 <>
-                                  Automated repetitive operational workflows using Python and AI tooling, parsing exported SAP short dumps (ST22) to cut daily audit time by{' '}
+                                  Automated operational analysis using Python scripts to parse exported SAP ST22 short dumps, cutting daily diagnostic turnaround from ~50–60 minutes to ~20 minutes (~
                                   <span className="inline-flex items-center font-mono font-bold text-telemetry-emerald bg-telemetry-emerald/15 border border-telemetry-emerald/40 px-1.5 py-0.2 rounded">
-                                    <AnimatedCounter value={60} suffix="%" />
+                                    <AnimatedCounter value={60} suffix="% faster" />
                                   </span>
-                                  .
+                                  ).
                                 </>
                               ) : (
                                 bullet
@@ -150,11 +150,15 @@ export const ExperienceSection: React.FC = () => {
                     <p className="mt-1.5 text-xs sm:text-sm font-sans text-mono-400 leading-relaxed text-justify">
                       {isLeetcode ? (
                         <>
-                          Earned the 500-Day Badge on LeetCode representing 500+ active days of problem solving, with over{' '}
+                          Earned the 500-Day Badge on LeetCode with{' '}
                           <span className="font-mono font-semibold text-telemetry-cyan">
                             <AnimatedCounter value={850} suffix="+" />
                           </span>{' '}
-                          problems solved across competitive programming platforms.
+                          problems solved on LeetCode and{' '}
+                          <span className="font-mono font-semibold text-telemetry-emerald">
+                            1,000+
+                          </span>{' '}
+                          across competitive programming platforms.
                         </>
                       ) : (
                         item.description

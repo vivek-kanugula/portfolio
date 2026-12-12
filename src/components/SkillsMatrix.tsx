@@ -7,7 +7,7 @@ import { SpotlightCard } from './motion/SpotlightCard';
 export const SkillsMatrix: React.FC = () => {
   const skillCategories = [
     { title: "Languages", skills: PROFILE_DATA.skills.languages, color: "rgba(99, 102, 241, 0.16)" },
-    { title: "Backend & Frameworks", skills: PROFILE_DATA.skills.backend, color: "rgba(6, 182, 212, 0.16)" },
+    { title: "Backend & Full Stack", skills: PROFILE_DATA.skills.backend, color: "rgba(6, 182, 212, 0.16)" },
     { title: "Distributed Systems & Databases", skills: PROFILE_DATA.skills.dataAndDistributed, color: "rgba(139, 92, 246, 0.16)" },
     { title: "AI & Automation", skills: PROFILE_DATA.skills.aiAndTools, color: "rgba(16, 185, 129, 0.16)" },
     { title: "Cloud & DevOps", skills: PROFILE_DATA.skills.cloudAndDevOps, color: "rgba(56, 189, 248, 0.16)" },

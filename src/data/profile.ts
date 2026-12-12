@@ -4,6 +4,7 @@ export interface ProjectItem {
   tagline: string;
   objective: string;
   description: string;
+  metrics?: string[];
   techStack: string[];
   githubUrl: string;
   liveDemoUrl?: string;
@@ -51,9 +52,9 @@ export interface InterestItem {
 export const PROFILE_DATA = {
   name: "Vivek Kanugula",
   role: "Software Engineer",
-  specialization: "Java Backend, Distributed Systems & AI Tooling",
+  specialization: "Java Full Stack, Distributed Systems & Applied AI",
   location: "Hyderabad, India",
-  availability: "Available for Software Engineering Roles",
+  availability: "Immediate Joiner · Software Engineering & Full Stack Roles",
   email: "connectwithvivekk@gmail.com",
   phone: "+91 8639216315",
   avatar: "/profile.jpg",
@@ -68,29 +69,41 @@ export const PROFILE_DATA = {
     {
       id: "notify",
       title: "Notify",
-      tagline: "Reliable notification service built to handle high traffic without dropping alerts",
-      objective: "Separate notification delivery (emails, webhooks, and alerts) from core services so slow third-party gateways or network blips never slow down user requests.",
-      description: "An event-driven backend built with Java, Spring Boot, and Kafka. It uses PostgreSQL transactional outbox pattern to guarantee messages are safely recorded before dispatch, streams events partitioned by tenant, and suppresses duplicate retries using Redis caching.",
-      techStack: ["Java", "Spring Boot", "Apache Kafka", "PostgreSQL", "Redis", "Docker", "Azure"],
+      tagline: "Multi-tenant event-driven notification platform (Email, Signed Webhooks & Real-Time SSE)",
+      objective: "Isolate notification delivery from core services using an ACID Transactional Outbox (SKIP LOCKED), Apache Kafka partitioning, and Redis Lua token buckets.",
+      description: "Full-stack system built with Java 25, Spring Boot 4, React 19, TypeScript, Kafka, PostgreSQL, and Redis. Features Resilience4j per-host circuit breakers, Quartz scheduling, dead-letter replay, and full Grafana/Prometheus/Loki/Tempo telemetry.",
+      metrics: [
+        "242.30 req/s peak ingress & 16,416/16,416 HTTP 202 accepted (0.00% err) at 200 VUs in k6.",
+        "100% end-to-end delivery drain (PostgreSQL Outbox -> Kafka -> DELIVERED, PENDING=0).",
+        "0 duplicates in 25-thread idempotency race; 1,304 backend & 145 frontend tests passing.",
+      ],
+      techStack: ["Java 25", "Spring Boot", "React 19", "TypeScript", "Apache Kafka", "PostgreSQL", "Redis", "Prometheus & Grafana", "Docker"],
       githubUrl: "https://github.com/vivek-kanugula/Notify",
-      liveDemoUrl: "https://notify-demo.azurecontainerapps.io",
     },
     {
       id: "queryfusion",
       title: "QueryFusion",
-      tagline: "Smart search combining exact keyword matching with semantic AI search",
-      objective: "Fix search blindspots where vector AI search fails on exact product codes or IDs, while basic keyword search misses conceptual meaning.",
-      description: "A hybrid search platform that combines pgvector embeddings for conceptual search with BM25 lexical indexing for exact identifiers. Queries are fused and reranked to deliver answers that are both contextually relevant and factually exact.",
-      techStack: ["Python", "FastAPI", "PostgreSQL (pgvector)", "BM25s", "Docker", "Azure"],
+      tagline: "Hybrid RAG platform fusing pgvector semantics, BM25s lexical search & adaptive cross-encoder reranking",
+      objective: "Fix retrieval blindspots on exact API IDs and multi-concept queries using parallel alpha-RRF fusion, NLI claim verification, and corrective fallbacks (CRAG).",
+      description: "Full-stack search and grounding platform built with Python, FastAPI, React 19, TypeScript, PostgreSQL (pgvector HNSW), and ONNX Runtime. Streams live stage milestones and 4-column candidate diffs over Server-Sent Events.",
+      metrics: [
+        "+22.2% MRR lift over Dense-only across 30 ground-truth queries (1.000 multi-concept MRR with rerank).",
+        "162.6x median latency speedup (20,076ms -> 123.5ms) via RRF consensus cross-encoder bypass.",
+        "179.77 req/s peak FastAPI k6 throughput (0.00% errors @ 200 VUs) · 1,100 pytest cases passing.",
+      ],
+      techStack: ["Python", "FastAPI", "React 19", "TypeScript", "PostgreSQL (pgvector)", "BM25s", "ONNX Runtime", "Docker"],
       githubUrl: "https://github.com/vivek-kanugula/QueryFusion",
-      liveDemoUrl: "https://queryfusion-demo.azurecontainerapps.io",
     },
     {
       id: "morning-tech-pulse",
       title: "Morning Tech Pulse",
-      tagline: "Automated daily tech & AI briefings delivered directly to my inbox",
-      objective: "Stay on top of emerging engineering discussions, research, and trending repositories every morning without spending hours browsing feeds.",
-      description: "An automated workflow built with n8n, Python, and Groq LLMs that collects top developer discussions from GitHub and tech communities, synthesizes the updates into clean executive digests, and emails them out every morning.",
+      tagline: "Autonomous daily AI & system design agent delivering 3-page briefings at $0 compute",
+      objective: "Aggregate freshly shipped open-source repos, Hugging Face models, and engineering blogs into deduplicated morning digests without manual browsing.",
+      description: "12-node n8n workflow & Python pipeline orchestrating GitHub Actions cloud triggers, fuzzy history deduplication, multi-model Groq LPU failover, and ReportLab 3-page editorial PDFs delivered via Gmail SMTP SSL.",
+      metrics: [
+        "$0 compute automation combining a 12-node visual n8n pipeline and GitHub Actions cron.",
+        "Multi-model Groq LPU failover (gpt-oss-120b / qwen3.8-27b) compiling strict 3-page PDFs.",
+      ],
       techStack: ["n8n", "Python", "GitHub Actions", "Groq API", "ReportLab", "Gmail SMTP"],
       githubUrl: "https://github.com/vivek-kanugula/morning-tech-pulse",
     },
@@ -114,58 +127,35 @@ export const PROFILE_DATA = {
         ],
       },
       bullets: [
-        "Implemented database-backed limit-offset pagination and defensive server-side caps across Traccar REST APIs, bounding 17,000-record queries (~3 MB) to prevent downstream LLM context overflow.",
-        "Overloaded positions telemetry query utilities to pass limit and offset parameters preserving backward compatibility across existing callers.",
+        "Implemented database-backed limit-offset pagination and defensive server-side caps across Traccar REST APIs, bounding 17,000-record queries (~3 MB) to prevent downstream buffer and LLM context overflow.",
+        "Overloaded positions telemetry query utilities to pass limit and offset parameters while preserving backward compatibility across existing callers.",
       ],
       metrics: [
         "17,000-record queries (~3 MB payload / ~800k tokens) safely bounded across telemetry REST endpoints.",
         "2 Pull Requests merged into core upstream repository (PR #6125 and PR #6126).",
       ],
     },
-    {
-      id: "stirling-pdf",
-      repo: "Stirling-Tools/Stirling-PDF",
-      repoUrl: "https://github.com/Stirling-Tools/Stirling-PDF",
-      title: "Password-Protected PDF Security Inspection & Access Flags",
-      status: "Open / Under Review",
-      links: {
-        issues: [
-          { label: "Issue #8947", url: "https://github.com/Stirling-Tools/Stirling-PDF/issues/8947" },
-        ],
-        prs: [
-          { label: "PR #8947 (Under Review)", url: "https://github.com/Stirling-Tools/Stirling-PDF/pull/8947" },
-        ],
-      },
-      bullets: [
-        "Diagnosed unhandled HTTP 400 crashes on password-protected uploads, auditing Apache PDFBox library routines to isolate the exception handling gap.",
-        "Refactored Stirling-PDF security APIs to support password-protected fallback inspection and exposed all eight standard ISO 32000-1 access flags, adding JUnit/Mockito regression test suites.",
-      ],
-      metrics: [
-        "All 8 standard ISO 32000-1 access permission flags correctly exposed and validated.",
-        "Zero unhandled HTTP 400 crashes verified with JUnit 5 and Mockito regression test suites.",
-      ],
-    },
   ] as OpenSourceItem[],
 
   skills: {
-    languages: ["Java", "Python", "SQL"],
-    backend: ["Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "FastAPI", "RESTful APIs"],
-    dataAndDistributed: ["Apache Kafka", "PostgreSQL", "pgvector", "Redis", "Quartz Scheduler"],
-    aiAndTools: ["Model Context Protocol (MCP)", "Hybrid RAG", "n8n Automation", "LLM APIs (Gemini, Groq)"],
-    cloudAndDevOps: ["Microsoft Azure", "Docker", "GitHub Actions", "JUnit 5", "Mockito"],
+    languages: ["Java", "Python", "SQL", "TypeScript", "JavaScript"],
+    backend: ["Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "FastAPI", "React 19", "Tailwind CSS", "RESTful APIs"],
+    dataAndDistributed: ["Apache Kafka", "PostgreSQL", "pgvector", "Redis (Lua)", "Quartz Scheduler"],
+    aiAndTools: ["Model Context Protocol (MCP)", "Hybrid RAG", "Cross-Encoder Reranking", "n8n Automation", "LLM APIs (Gemini, Groq)"],
+    cloudAndDevOps: ["AWS", "Microsoft Azure", "Docker", "GitHub Actions", "OpenTelemetry", "Prometheus & Grafana", "Grafana k6", "JUnit 5", "Mockito"],
     fundamentals: ["Data Structures & Algorithms", "Object-Oriented Design", "Operating Systems", "Computer Networks", "Database Management Systems"],
   },
 
   experience: [
     {
       company: "Accenture",
-      role: "Associate Software Engineer",
+      role: "Associate Software Engineer (SAP BASIS Trainee Oct–Jan · ASE Feb–Jul)",
       period: "Oct 2025 – July 2026",
       location: "Hyderabad, India",
       bullets: [
-        "Diagnosed system anomalies and memory bottlenecks across SAP application servers by analyzing work process utilization and error logs.",
-        "Triaged production incidents using Power BI and ICM operational dashboards, investigating CPU and memory telemetry to identify root causes.",
-        "Automated repetitive operational workflows using Python and AI tooling, parsing exported SAP short dumps (ST22) to cut daily audit time by 60%.",
+        "Completed intensive SAP BASIS enterprise training covering system architecture, work process administration, and transport workflows, clearing Accenture's MyCompetency assessment before transitioning to Associate Software Engineer.",
+        "Monitored SAP application server work-process utilization, CPU/memory telemetry, and Power BI / ICM operational dashboards, accelerating incident escalation and helping prevent production downtime.",
+        "Automated operational analysis using Python scripts to parse exported SAP ST22 short dumps, cutting daily diagnostic turnaround from ~50–60 minutes to ~20 minutes (~60% faster).",
       ],
     },
   ] as ExperienceItem[],
@@ -216,7 +206,7 @@ export const PROFILE_DATA = {
     {
       title: "LeetCode & Problem Solving",
       badge: "500+ Active Days",
-      description: "Earned the 500-Day Badge on LeetCode representing 500+ active days of problem solving, with over 850 problems solved across competitive programming platforms.",
+      description: "Earned the 500-Day Badge on LeetCode with 850+ problems solved on LeetCode and 1,000+ solved across competitive programming platforms.",
       url: "https://leetcode.com/u/21241A0595/",
     },
   ],
