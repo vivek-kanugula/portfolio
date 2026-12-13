@@ -138,7 +138,7 @@ export const PROFILE_DATA = {
   ] as OpenSourceItem[],
 
   skills: {
-    languages: ["Java", "Python", "SQL", "TypeScript", "JavaScript"],
+    languages: ["Java", "Python", "SQL"],
     backend: ["Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "FastAPI", "React 19", "Tailwind CSS", "RESTful APIs"],
     dataAndDistributed: ["Apache Kafka", "PostgreSQL", "pgvector", "Redis (Lua)", "Quartz Scheduler"],
     aiAndTools: ["Model Context Protocol (MCP)", "Hybrid RAG", "Cross-Encoder Reranking", "n8n Automation", "LLM APIs (Gemini, Groq)"],
@@ -153,9 +153,9 @@ export const PROFILE_DATA = {
       period: "Oct 2025 – July 2026",
       location: "Hyderabad, India",
       bullets: [
-        "Completed intensive SAP BASIS enterprise training covering system architecture, work process administration, and transport workflows, clearing Accenture's MyCompetency assessment before transitioning to Associate Software Engineer.",
-        "Monitored SAP application server work-process utilization, CPU/memory telemetry, and Power BI / ICM operational dashboards, accelerating incident escalation and helping prevent production downtime.",
-        "Automated operational analysis using Python scripts to parse exported SAP ST22 short dumps, cutting daily diagnostic turnaround from ~50–60 minutes to ~20 minutes (~60% faster).",
+        "Automated repetitive operational workflows and SAP ST22 short-dump log analysis using Python and AI tooling, reducing daily audit time by 60% (from 50–60 minutes to 20 minutes).",
+        "Monitored enterprise server health, CPU, and memory telemetry via Power BI and ICM dashboards, accelerating production incident triage, routing, and escalation.",
+        "Resolved recurring system anomalies and prevented unplanned downtime across SAP application servers through root-cause analysis of work process saturation, database lock contention, and system error logs.",
       ],
     },
   ] as ExperienceItem[],

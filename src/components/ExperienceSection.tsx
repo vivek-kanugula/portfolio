@@ -83,13 +83,13 @@ export const ExperienceSection: React.FC = () => {
                           <li key={bIdx} className="flex items-start gap-2.5">
                             <span className="text-telemetry-emerald font-mono font-bold shrink-0 mt-0.5">›</span>
                             <span className="text-justify leading-relaxed">
-                              {bullet.includes('~60%') ? (
+                              {bullet.includes('60%') ? (
                                 <>
-                                  Automated operational analysis using Python scripts to parse exported SAP ST22 short dumps, cutting daily diagnostic turnaround from ~50–60 minutes to ~20 minutes (~
+                                  Automated repetitive operational workflows and SAP ST22 short-dump log analysis using Python and AI tooling, reducing daily audit time by{' '}
                                   <span className="inline-flex items-center font-mono font-bold text-telemetry-emerald bg-telemetry-emerald/15 border border-telemetry-emerald/40 px-1.5 py-0.2 rounded">
-                                    <AnimatedCounter value={60} suffix="% faster" />
-                                  </span>
-                                  ).
+                                    <AnimatedCounter value={60} suffix="%" />
+                                  </span>{' '}
+                                  (from 50–60 minutes to 20 minutes).
                                 </>
                               ) : (
                                 bullet
